@@ -269,6 +269,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .section-head .section-sub { margin: 0; }
 .work-note { max-width: 34rem; margin: 1.5rem auto 0; text-align: center; font-size: 0.85rem; color: var(--soft); }
 .more-wrap { display: flex; justify-content: center; margin-top: 1.75rem; }
+#workToggle .i { transition: transform .25s ease; }
+#workToggle[aria-expanded="true"] .i { transform: rotate(180deg); }
 .btn-sm { padding: 0.55rem 1.1rem; font-size: 0.85rem; }
 button.btn { cursor: pointer; font-family: var(--display); }
 .btn .i { font-size: 1em; }
@@ -290,7 +292,7 @@ button.btn { cursor: pointer; font-family: var(--display); }
 /* ---------- Work bento ---------- */
 .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(0.875rem, 1.6vw, 1.5rem); }
 .bento > [hidden] { display: none; }
-.s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s7 { grid-column: span 7; } .s12 { grid-column: span 12; }
+.s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s6 { grid-column: span 6; } .s7 { grid-column: span 7; } .s12 { grid-column: span 12; }
 .project { padding: 0.75rem; display: flex; flex-direction: column; overflow: hidden; }
 .p-body { padding: 1.25rem 0.75rem 0.75rem; flex: 1 1 auto; display: flex; flex-direction: column; }
 .p-meta { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; }
@@ -433,7 +435,7 @@ button.btn { cursor: pointer; font-family: var(--display); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 991.98px) {
-  .s4, .s5, .s7 { grid-column: span 6; }
+  .s4, .s5, .s6, .s7 { grid-column: span 6; }
   .project-wide { flex-direction: column; gap: 0; padding: 0.75rem; }
   .project-wide .mock-wrap { flex: none; }
   .project-wide .p-body { padding: 1.25rem 0.75rem 0.75rem; }
@@ -446,7 +448,7 @@ button.btn { cursor: pointer; font-family: var(--display); }
 }
 @media (max-width: 639.98px) {
   .bento { grid-template-columns: 1fr; }
-  .s4, .s5, .s7, .s12 { grid-column: 1 / -1; }
+  .s4, .s5, .s6, .s7, .s12 { grid-column: 1 / -1; }
   .about-grid, .skills-grid { grid-template-columns: 1fr; }
   .a-intro, .a-build, .a-exp, .a-edu, .sk-1, .sk-2, .sk-3, .sk-4 { grid-column: 1 / -1; }
   .contact-row { grid-template-columns: 1fr auto; } .contact-row .mono-label { grid-column: 1 / -1; margin-bottom: -0.5rem; }
